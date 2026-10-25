@@ -1,0 +1,120 @@
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 0, "parser_complete": true, "judge": {"1": true, "8": true}, "judge_complete": true}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 95, "parser_complete": true, "judge": {"12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 6, "parser_complete": true, "judge": {"4": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "ledger_inc", "id": 41, "parser_complete": true, "judge": {"12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "scratch", "id": 10, "parser_complete": true, "judge": {"3": true, "10": true, "12": true}, "judge_complete": true}
+{"llm": "vertex:claude-haiku-4-5", "cond": "scratch", "id": 73, "parser_complete": true, "judge": {"5": true}, "judge_complete": true}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 49, "parser_complete": true, "judge": {"2": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "ledger_inc", "id": 89, "parser_complete": true, "judge": {"9": true, "11": true}, "judge_complete": true}
+{"llm": "vertex:claude-sonnet-4-6", "cond": "scratch", "id": 61, "parser_complete": true, "judge": {"4": true, "6": true, "12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "scratch", "id": 61, "parser_complete": true, "judge": {"4": true, "6": true, "12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "scratch", "id": 93, "parser_complete": true, "judge": {"1": true, "10": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "ledger_inc", "id": 88, "parser_complete": true, "judge": {"1": true, "8": false, "10": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "scratch", "id": 3, "parser_complete": true, "judge": {"2": true, "11": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "notes", "id": 90, "parser_complete": true, "judge": {"12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "ledger_inc", "id": 67, "parser_complete": true, "judge": {"2": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 97, "parser_complete": true, "judge": {"1": true, "10": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 65, "parser_complete": true, "judge": {"2": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-pro-preview:low", "cond": "notes", "id": 3, "parser_complete": true, "judge": {"2": true, "11": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "ledger_inc", "id": 34, "parser_complete": true, "judge": {"10": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "scratch", "id": 35, "parser_complete": true, "judge": {"1": true}, "judge_complete": true}
+{"llm": "vertex:qwen/qwen3-next-80b-a3b-instruct-maas", "cond": "scratch", "id": 29, "parser_complete": true, "judge": {"2": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "ledger_inc", "id": 0, "parser_complete": true, "judge": {"1": true, "8": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "ledger_inc", "id": 93, "parser_complete": true, "judge": {"1": true, "10": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "notes", "id": 70, "parser_complete": true, "judge": {"4": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "notes", "id": 57, "parser_complete": true, "judge": {"3": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "scratch", "id": 25, "parser_complete": true, "judge": {"7": true}, "judge_complete": true}
+{"llm": "vertex:claude-sonnet-4-6", "cond": "scratch", "id": 59, "parser_complete": true, "judge": {"5": true, "7": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "scratch", "id": 62, "parser_complete": true, "judge": {"1": true, "2": true, "7": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "notes", "id": 73, "parser_complete": true, "judge": {"5": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "scratch", "id": 50, "parser_complete": true, "judge": {"3": true, "5": false, "12": true}, "judge_complete": true}
+{"llm": "vertex:claude-sonnet-4-6", "cond": "scratch", "id": 11, "parser_complete": true, "judge": {"11": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "scratch", "id": 80, "parser_complete": true, "judge": {"1": true, "2": true, "10": true}, "judge_complete": true}
+{"llm": "vertex:qwen/qwen3-next-80b-a3b-instruct-maas", "cond": "scratch", "id": 77, "parser_complete": true, "judge": {"11": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-pro-preview:low", "cond": "notes", "id": 79, "parser_complete": true, "judge": {"2": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "ledger_inc", "id": 1, "parser_complete": true, "judge": {"6": true, "12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "scratch", "id": 55, "parser_complete": true, "judge": {"7": true}, "judge_complete": true}
+{"llm": "vertex:claude-haiku-4-5", "cond": "scratch", "id": 10, "parser_complete": true, "judge": {"3": true, "10": false, "12": false}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "scratch", "id": 21, "parser_complete": true, "judge": {"1": true, "9": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "ledger_inc", "id": 44, "parser_complete": true, "judge": {"9": true, "12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 27, "parser_complete": true, "judge": {"3": true, "9": false}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "scratch", "id": 52, "parser_complete": true, "judge": {"5": true, "6": true, "12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "notes", "id": 16, "parser_complete": true, "judge": {"10": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 62, "parser_complete": true, "judge": {"1": true, "2": true, "7": false}, "judge_complete": true}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 44, "parser_complete": true, "judge": {"9": false, "12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:high", "cond": "notes", "id": 80, "parser_complete": true, "judge": {"1": false, "2": true, "10": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-pro-preview:low", "cond": "notes", "id": 29, "parser_complete": true, "judge": {"2": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "notes", "id": 0, "parser_complete": true, "judge": {"1": true, "8": true}, "judge_complete": true}
+{"llm": "vertex:qwen/qwen3-next-80b-a3b-instruct-maas", "cond": "scratch", "id": 79, "parser_complete": true, "judge": {"2": true}, "judge_complete": true}
+{"llm": "vertex:claude-haiku-4-5", "cond": "scratch", "id": 89, "parser_complete": true, "judge": {"9": true, "11": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "scratch", "id": 27, "parser_complete": true, "judge": {"3": true, "9": false}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "ledger_inc", "id": 25, "parser_complete": true, "judge": {"7": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "scratch", "id": 3, "parser_complete": true, "judge": {"2": true, "11": false}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 31, "parser_complete": true, "judge": {"2": true, "10": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "ledger_inc", "id": 60, "parser_complete": true, "judge": {"12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "scratch", "id": 75, "parser_complete": true, "judge": {"11": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "ledger_inc", "id": 90, "parser_complete": true, "judge": {"12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "ledger_inc", "id": 22, "parser_complete": true, "judge": {"6": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "notes", "id": 92, "parser_complete": true, "judge": {"1": true, "12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "scratch", "id": 46, "parser_complete": true, "judge": {"2": true}, "judge_complete": true}
+{"llm": "vertex:claude-sonnet-4-6", "cond": "scratch", "id": 29, "parser_complete": true, "judge": {"2": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 86, "parser_complete": false, "judge": {"1": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "notes", "id": 75, "parser_complete": false, "judge": {"11": true}, "judge_complete": true}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 91, "parser_complete": false, "judge": {"2": true}, "judge_complete": true}
+{"llm": "vertex:qwen/qwen3-next-80b-a3b-instruct-maas", "cond": "scratch", "id": 52, "parser_complete": false, "judge": {"5": false, "6": false, "12": true}, "judge_complete": true}
+{"llm": "vertex:qwen/qwen3-next-80b-a3b-instruct-maas", "cond": "scratch", "id": 51, "parser_complete": false, "judge": {"3": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.8-flash:low", "cond": "notes", "id": 96, "parser_complete": false, "judge": {"3": true, "10": true, "12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 73, "parser_complete": false, "judge": {"5": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-pro-preview:low", "cond": "notes", "id": 78, "parser_complete": false, "judge": {"1": true}, "judge_complete": true}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 54, "parser_complete": false, "judge": {"3": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "ledger_inc", "id": 57, "parser_complete": false, "judge": {"3": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-pro-preview:low", "cond": "notes", "id": 81, "parser_complete": false, "judge": {"1": true}, "judge_complete": true}
+{"llm": "vertex:claude-haiku-4-5", "cond": "scratch", "id": 0, "parser_complete": false, "judge": {"1": false, "8": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-pro-preview:low", "cond": "notes", "id": 76, "parser_complete": false, "judge": {"1": true, "9": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "scratch", "id": 85, "parser_complete": false, "judge": {"1": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:high", "cond": "notes", "id": 82, "parser_complete": false, "judge": {"3": false}, "judge_complete": false}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 64, "parser_complete": false, "judge": {"11": false}, "judge_complete": false}
+{"llm": "vertex:claude-haiku-4-5", "cond": "scratch", "id": 83, "parser_complete": false, "judge": {"11": false}, "judge_complete": false}
+{"llm": "vertex:claude-haiku-4-5", "cond": "scratch", "id": 49, "parser_complete": false, "judge": {"2": true}, "judge_complete": true}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 53, "parser_complete": false, "judge": {"1": true, "10": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:high", "cond": "notes", "id": 57, "parser_complete": false, "judge": {"3": false}, "judge_complete": false}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 23, "parser_complete": false, "judge": {"3": false, "12": false}, "judge_complete": false}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 67, "parser_complete": false, "judge": {"2": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "scratch", "id": 54, "parser_complete": false, "judge": {"3": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "scratch", "id": 60, "parser_complete": false, "judge": {"12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "scratch", "id": 63, "parser_complete": false, "judge": {"9": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 34, "parser_complete": false, "judge": {"10": false}, "judge_complete": false}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 36, "parser_complete": false, "judge": {"4": false, "9": false}, "judge_complete": false}
+{"llm": "vertex:qwen/qwen3-next-80b-a3b-instruct-maas", "cond": "scratch", "id": 8, "parser_complete": false, "judge": {"9": true, "12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 64, "parser_complete": false, "judge": {"11": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 81, "parser_complete": false, "judge": {"1": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "ledger_inc", "id": 64, "parser_complete": false, "judge": {"11": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "ledger_inc", "id": 94, "parser_complete": false, "judge": {"12": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 39, "parser_complete": false, "judge": {"1": false, "9": false}, "judge_complete": false}
+{"llm": "vertex:claude-haiku-4-5", "cond": "scratch", "id": 51, "parser_complete": false, "judge": {"3": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-pro-preview:low", "cond": "notes", "id": 9, "parser_complete": false, "judge": {"12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 51, "parser_complete": false, "judge": {"3": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-pro-preview:low", "cond": "notes", "id": 6, "parser_complete": false, "judge": {"4": true}, "judge_complete": true}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 19, "parser_complete": false, "judge": {"2": false}, "judge_complete": false}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 6, "parser_complete": false, "judge": {"4": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:high", "cond": "notes", "id": 81, "parser_complete": false, "judge": {"1": true}, "judge_complete": true}
+{"llm": "vertex:claude-haiku-4-5", "cond": "scratch", "id": 71, "parser_complete": false, "judge": {"4": false, "12": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:high", "cond": "notes", "id": 59, "parser_complete": false, "judge": {"5": true, "7": true}, "judge_complete": true}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 56, "parser_complete": false, "judge": {"2": false}, "judge_complete": false}
+{"llm": "vertex:claude-haiku-4-5", "cond": "scratch", "id": 85, "parser_complete": false, "judge": {"1": false}, "judge_complete": false}
+{"llm": "vertex:qwen/qwen3-next-80b-a3b-instruct-maas", "cond": "scratch", "id": 55, "parser_complete": false, "judge": {"7": true}, "judge_complete": true}
+{"llm": "vertex:claude-haiku-4-5", "cond": "scratch", "id": 27, "parser_complete": false, "judge": {"3": false, "9": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 77, "parser_complete": false, "judge": {"11": true}, "judge_complete": true}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 97, "parser_complete": false, "judge": {"1": false, "10": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "ledger_inc", "id": 44, "parser_complete": false, "judge": {"9": true, "12": false}, "judge_complete": true}
+{"llm": "vertex:qwen/qwen3-next-80b-a3b-instruct-maas", "cond": "scratch", "id": 36, "parser_complete": false, "judge": {"4": false, "9": false}, "judge_complete": false}
+{"llm": "vertex:claude-haiku-4-5", "cond": "scratch", "id": 6, "parser_complete": false, "judge": {"4": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "scratch", "id": 56, "parser_complete": false, "judge": {"2": false}, "judge_complete": false}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 22, "parser_complete": false, "judge": {"6": true}, "judge_complete": true}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 17, "parser_complete": false, "judge": {"3": true}, "judge_complete": true}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 52, "parser_complete": false, "judge": {"5": false, "6": false, "12": false}, "judge_complete": false}
+{"llm": "gemini:gemini-2.5-flash-lite:0", "cond": "scratch", "id": 11, "parser_complete": false, "judge": {"11": true}, "judge_complete": true}
+{"llm": "vertex:claude-haiku-4-5", "cond": "scratch", "id": 42, "parser_complete": false, "judge": {"11": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "scratch", "id": 34, "parser_complete": false, "judge": {"10": false}, "judge_complete": false}
+{"llm": "vertex:claude-sonnet-4-6", "cond": "scratch", "id": 79, "parser_complete": false, "judge": {"2": false}, "judge_complete": false}
+{"llm": "gemini:gemini-3.1-flash-lite:low", "cond": "notes", "id": 56, "parser_complete": false, "judge": {"2": false}, "judge_complete": false}

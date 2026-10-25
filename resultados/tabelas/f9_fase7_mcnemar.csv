@@ -1,0 +1,35 @@
+tag,spec_a,cond_a,spec_b,cond_b,set,n,a,b,p
+opus vertex: rag vs full,vertex:claude-opus-5-5:low,full,vertex:claude-opus-5-5:low,rag,std4,100,98.0,72.0,8.67992639541626e-07
+opus vertex: toolstate vs full,vertex:claude-opus-5-5:low,full,vertex:claude-opus-5-5:low,toolstate,std4,100,98.0,77.0,1.9431114196777344e-05
+opus full: Claude Code vs Vertex,claude:opus:low,full,vertex:claude-opus-5-5:low,full,std4,100,99.0,98.0,1.0
+opus rag: Claude Code vs Vertex,claude:opus:low,rag,vertex:claude-opus-5-5:low,rag,std4,100,70.0,72.0,0.7265625
+opus toolstate: Claude Code vs Vertex,claude:opus:low,toolstate,vertex:claude-opus-5-5:low,toolstate,std4,100,78.0,77.0,1.0
+sonnet vertex: rag vs full,vertex:claude-sonnet-5-5:low,full,vertex:claude-sonnet-5-5:low,rag,std4,100,88.0,57.99999999999999,9.24769992138863e-06
+sonnet vertex: toolstate vs full,vertex:claude-sonnet-5-5:low,full,vertex:claude-sonnet-5-5:low,toolstate,std4,100,88.0,46.0,1.2848229147266466e-09
+sonnet full: Claude Code vs Vertex,claude:sonnet:low,full,vertex:claude-sonnet-5-5:low,full,std4,100,93.0,88.0,0.2265625
+sonnet rag: Claude Code vs Vertex,claude:sonnet:low,rag,vertex:claude-sonnet-5-5:low,rag,std4,100,68.0,57.99999999999999,0.04138946533203125
+sonnet toolstate: Claude Code vs Vertex,claude:sonnet:low,toolstate,vertex:claude-sonnet-5-5:low,toolstate,std4,100,45.0,46.0,1.0
+Gemini 3.8 Flash: rag vs full (alto),gemini:gemini-3.8-flash:high,full,gemini:gemini-3.8-flash:high,rag,std4,100,98.0,68.0,1.5366822481155396e-08
+Gemini 3.8 Flash: toolstate vs full (alto),gemini:gemini-3.8-flash:high,full,gemini:gemini-3.8-flash:high,toolstate,std4,100,98.0,67.0,3.6729034036397934e-08
+Gemini 3.8 Flash: toolmem vs full (alto),gemini:gemini-3.8-flash:high,full,gemini:gemini-3.8-flash:high,toolmem,std4,48,95.83333333333334,54.166666666666664,1.0967254638671875e-05
+Gemini 3.5 Flash: rag vs full (alto),gemini:gemini-3.5-flash:high,full,gemini:gemini-3.5-flash:high,rag,std4,48,100.0,70.83333333333334,0.0001220703125
+Gemini 3.5 Flash: toolstate vs full (alto),gemini:gemini-3.5-flash:high,full,gemini:gemini-3.5-flash:high,toolstate,std4,48,100.0,89.58333333333334,0.0625
+Gemini 3.1 Pro: rag vs full (alto),gemini:gemini-3.1-pro-preview:high,full,gemini:gemini-3.1-pro-preview:high,rag,std4,48,100.0,72.91666666666666,0.000244140625
+Gemini 3.1 Pro: toolstate vs full (alto),gemini:gemini-3.1-pro-preview:high,full,gemini:gemini-3.1-pro-preview:high,toolstate,std4,48,100.0,97.91666666666666,1.0
+Opus 5.5 (Vertex): rag vs full (alto),vertex:claude-opus-5-5:high,full,vertex:claude-opus-5-5:high,rag,std4,48,100.0,68.75,6.103515625e-05
+Sonnet 5.5 (Vertex): rag vs full (alto),vertex:claude-sonnet-5-5:high,full,vertex:claude-sonnet-5-5:high,rag,std4,48,97.91666666666666,64.58333333333334,3.0517578125e-05
+Opus 5.5 (Claude Code): toolstate vs full (alto),claude:opus:high,full,claude:opus:high,toolstate,std4,48,100.0,85.41666666666666,0.015625
+Sonnet 5.5 (Claude Code): toolstate vs full (alto),claude:sonnet:high,full,claude:sonnet:high,toolstate,std4,48,95.83333333333334,66.66666666666666,0.000518798828125
+3.1 Flash-Lite (alto): rag vs full (alto),gemini:gemini-3.1-flash-lite:high,full,gemini:gemini-3.1-flash-lite:high,rag,std4,48,87.5,58.333333333333336,0.001312255859375
+3.1 Flash-Lite (alto): toolstate vs full (alto),gemini:gemini-3.1-flash-lite:high,full,gemini:gemini-3.1-flash-lite:high,toolstate,std4,48,87.5,66.66666666666666,0.021270751953125
+3.1 Flash-Lite (alto): toolmem vs full (alto),gemini:gemini-3.1-flash-lite:high,full,gemini:gemini-3.1-flash-lite:high,toolmem,std4,48,87.5,47.91666666666667,2.09808349609375e-05
+Gemma: toolstate_batch vs full,gemini:gemma-4-31b-it,full,gemini:gemma-4-31b-it,toolstate_batch,std4,59,98.30508474576271,93.22033898305084,0.375
+Gemma: toolstate_batch vs toolstate,gemini:gemma-4-31b-it,toolstate,gemini:gemma-4-31b-it,toolstate_batch,std4,59,84.7457627118644,93.22033898305084,0.2265625
+Gemma: toolstate_all vs full,gemini:gemma-4-31b-it,full,gemini:gemma-4-31b-it,toolstate_all,std4,34,97.05882352941177,100.0,1.0
+Gemma: toolstate_all vs toolstate,gemini:gemma-4-31b-it,toolstate,gemini:gemma-4-31b-it,toolstate_all,std4,34,82.35294117647058,100.0,0.03125
+p8 gemini-3.8-flash: rag vs full,gemini:gemini-3.8-flash:low,full,gemini:gemini-3.8-flash:low,rag,p8,80,96.25,63.74999999999999,2.1606683731079102e-07
+p8 gemini-3.8-flash: toolstate vs full,gemini:gemini-3.8-flash:low,full,gemini:gemini-3.8-flash:low,toolstate,p8,80,96.25,70.0,9.5367431640625e-07
+p8 gemini-3.8-flash: notes vs full,gemini:gemini-3.8-flash:low,full,gemini:gemini-3.8-flash:low,notes,p8,80,96.25,98.75,0.625
+p8 gemini-3.8-flash: oracle vs full,gemini:gemini-3.8-flash:low,full,gemini:gemini-3.8-flash:low,oracle,p8,80,96.25,100.0,0.25
+p8 gemma-4-31b-it: rag vs full,gemini:gemma-4-31b-it,full,gemini:gemma-4-31b-it,rag,p8,38,100.0,63.1578947368421,0.0001220703125
+p8 gemma-4-31b-it: toolstate vs full,gemini:gemma-4-31b-it,full,gemini:gemma-4-31b-it,toolstate,p8,38,100.0,84.21052631578947,0.03125

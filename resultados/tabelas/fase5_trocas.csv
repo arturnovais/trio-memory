@@ -1,0 +1,14 @@
+rep,,,capital_swap3,capital_swap3,mixed_swap3,mixed_swap3,word_swap3,word_swap3
+moved,,,False,True,False,True,False,True
+llm,hist,type,,,,,,
+gemini:gemini-3.1-flash-lite:low,full,known_pair,35.0,31.0,,,95.0,38.0
+gemini:gemini-3.1-flash-lite:low,full,recall,100.0,73.0,,,95.0,56.0
+gemini:gemini-3.8-flash:low,full,known_pair,100.0,100.0,82.0,77.0,100.0,88.0
+gemini:gemini-3.8-flash:low,full,recall,100.0,100.0,100.0,100.0,100.0,100.0
+gemini:gemini-3.8-flash:low,oracle_val,known_pair,100.0,100.0,,,100.0,100.0
+gemini:gemini-3.8-flash:low,oracle_val,recall,100.0,100.0,,,100.0,100.0
+gemini:gemini-3.8-flash:low,rag_agent,known_pair,6.0,8.0,,,27.0,12.0
+gemini:gemini-3.8-flash:low,rag_agent,recall,100.0,0.0,,,100.0,6.0
+gemini:gemini-3.8-flash:low,rag_emb,recall,93.0,0.0,,,100.0,6.0
+gemini:gemini-3.8-flash:low,window:32,known_pair,71.0,23.0,,,64.0,25.0
+gemini:gemini-3.8-flash:low,window:32,recall,79.0,18.0,,,45.0,11.0
