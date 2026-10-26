@@ -1,4 +1,4 @@
-"""Motor do jogo Trio (regras em documentacoes/regras_trio.md).
+"""Motor do jogo Trio (regras resumidas na Seç. 3.1 do artigo).
 
 Convenções internas: jogadores e posições do centro são 0-indexados.
 Textos voltados ao LLM (render.py) usam 1-indexação (P1.., C1..).
