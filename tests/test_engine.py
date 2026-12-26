@@ -1,79 +1,58 @@
-"""Testes de sanidade: regras, rastreador de conhecimento e amostragem."""
-import random, time
 from collections import Counter
-from trio.engine import Config, TrioGame, Action
-from trio.knowledge import Knowledge, sample_world
-from trio.bots import RandomBot, MemoryBot, public_state
+
+import pytest
+
+from trio.bots import MemoryBot, RandomBot
+from trio.engine import Action, Config, TrioGame
+from trio.knowledge import KnowledgeTracker
+
+from .helpers import play, play_out, small_game
 
 
-def check_knowledge(game, trackers):
-    for t in trackers:
-        v = t.view()
-        for i, val in v.center_known.items():
-            assert game.center[i] == val, ('center', i, val, game.center[i])
-        for j, arr in enumerate(v.hand_arr):
-            assert len(arr) == len(game.hands[j]), ('size', j)
-            for k, x in enumerate(arr):
-                if x is not None:
-                    assert game.hands[j][k] == x, ('hand', j, k, x, game.hands[j])
+def test_mismatch_ends_the_turn_and_returns_the_cards():
+    game = small_game()
+    assert play(game, [Action.hand(1, 'low'), Action.hand(2, 'low')], []) == 'fail'
+    assert game.hands == [[2, 2, 5], [3, 8, 9], [2, 7, 12]]
+    assert game.current == 1
 
 
-def run(cfg, seed, agents, check=True):
-    g = TrioGame(cfg, seed)
-    P = cfg.n_players
-    for s, a in enumerate(agents):
-        a.reset(g, s)
-    tr = [Knowledge(cfg, s, g.hands[s], g.hand_sizes(), len(g.center)) for s in range(P)]
-    while not g.done:
-        p = g.current
-        a = agents[p].act(public_state(g, p))
-        n0 = len(g.events)
-        g.step(a)
-        for ev in g.events[n0:]:
-            for t in tr: t.observe(ev)
-            for ag in agents: ag.observe(ev)
-        if check:
-            check_knowledge(g, tr)
-            # conservação de cartas
-            cnt = Counter(x for h in g.hands for x in h) + Counter(x for x in g.center if x is not None)
-            for v in range(1, cfg.n_values + 1):
-                claimed = sum(t.count(v) for t in g.trios)
-                assert cnt[v] + 3 * claimed == cfg.copies or (claimed == 1 and cnt[v] == 0), (v, cnt[v], claimed)
-    return g
+def test_trio_leaves_the_game():
+    game = small_game()
+    assert play(game, [Action.center(1), Action.hand(0, 'low'), Action.hand(0, 'low')], []) == 'trio'
+    assert game.trios[0] == [2]
+    assert game.hands[0] == [5]
+    assert game.center[1] is None
 
 
-def test_rules_example():
-    cfg = Config(n_players=3)
-    g = TrioGame(cfg, 1)
-    g.hands = [[2, 2, 5], [3, 8, 9], [2, 7, 12]]
-    g.center = [4, 2, 6]
-    g.current = 0
-    out = g.step(Action.hand(1, 'low'))      # 3
-    out = g.step(Action.hand(2, 'low'))      # 2 -> erro
-    assert out['turn_over'] and out['result'] == 'fail'
-    assert g.hands[1] == [3, 8, 9] and g.current == 1
-    g.current = 0
-    g.step(Action.center(1)); g.step(Action.hand(0, 'low')); out = g.step(Action.hand(0, 'low'))
-    assert out['result'] == 'trio' and g.trios[0] == [2] and g.hands[0] == [5] and g.center[1] is None
+@pytest.mark.parametrize('n_players', [3, 4, 5, 6])
+@pytest.mark.parametrize('seed', range(20))
+def test_tracker_only_holds_true_facts_and_no_card_is_lost(n_players, seed):
+    game = TrioGame(Config(n_players=n_players), seed)
+    trackers = [KnowledgeTracker(game, seat) for seat in range(n_players)]
+
+    def check() -> None:
+        _check_facts(game, trackers)
+        _check_cards(game)
+
+    play_out(game, [RandomBot(seed + seat) for seat in range(n_players)], trackers, check)
 
 
-if __name__ == '__main__':
-    test_rules_example()
-    t0 = time.time()
-    for seed in range(200):
-        for P in (3, 4, 5, 6):
-            cfg = Config(n_players=P)
-            run(cfg, seed, [RandomBot(seed + s) for s in range(P)])
-    print('random ok', round(time.time() - t0, 1), 's')
-    t0 = time.time()
-    lens = []
-    for seed in range(20):
-        cfg = Config(n_players=4)
-        g = run(cfg, seed, [MemoryBot(None, seed=seed * 10 + s) for s in range(4)])
-        lens.append(g.turn)
-    print('perfect bots ok', round(time.time() - t0, 1), 's for 20 games; mean turns', sum(lens) / len(lens))
-    # amostragem consistente com a verdade em contagem
-    cfg = Config(n_players=4); g = TrioGame(cfg, 3); k = Knowledge(cfg, 0, g.hands[0], g.hand_sizes(), len(g.center))
-    w = sample_world(k.view(), random.Random(0))
-    assert w is not None
-    print('sample ok')
+def test_perfect_memories_finish_the_game():
+    game = TrioGame(Config(n_players=4), seed=0)
+    trackers = [KnowledgeTracker(game, seat) for seat in range(4)]
+    play_out(game, [MemoryBot(seed=seat) for seat in range(4)], trackers, lambda: _check_facts(game, trackers))
+    assert any(len(won) == 3 or 7 in won for won in game.trios)
+
+
+def _check_facts(game: TrioGame, trackers: list[KnowledgeTracker]) -> None:
+    for tracker in trackers:
+        view = tracker.view()
+        assert all(game.center[pos] == value for pos, value in view.center_known.items())
+        for known, hand in zip(view.hands, game.hands, strict=True):
+            assert all(value in (None, card) for value, card in zip(known, hand, strict=True))
+
+
+def _check_cards(game: TrioGame) -> None:
+    on_table = Counter(card for hand in [*game.hands, game.center] for card in hand if card is not None)
+    taken = Counter(value for won in game.trios for value in won)
+    assert all(on_table[value] + 3 * taken[value] == 3 for value in range(1, 13))

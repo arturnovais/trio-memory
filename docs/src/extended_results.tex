@@ -1,0 +1,332 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,array,float,graphicx,xcolor,amssymb,amsmath,url,multirow}
+\newcommand{\cond}[1]{\mbox{\textsc{#1}}}
+\newlength{\cw}\AtBeginDocument{\setlength{\cw}{0.7\textwidth}}
+\title{Extended results}\date{}\author{}
+\begin{document}\maketitle\vspace{-4em}
+\noindent Full tables and figures behind \emph{Held but Not Used, Stored but Not Asked For: Locating the Memory Failures of LLM Agents with an Exact Ground Truth} (ICAART 2027). The paper prints a shorter selection. Section numbers refer to the paper; table and figure numbers are local to this file.
+
+\begin{table}[H]
+\caption{Scripted agents that remember only the last $W$ reveals (a turn has about 2.2 reveals; random: random legal reveals, no memory). Games: one such agent against three perfect-memory agents, 600 games per row; trios per turn is the share of the agent's own turns that end with a trio. Exam: share of guaranteed trios completed. Windows read off the exam column and off the game columns are separate scales and are not comparable.}
+\label{tab:ruler}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Memory window $W$ & win (\%) & trios/turn (\%) & exam (\%) \\
+\midrule
+random reveals & 0.2 & 0.6 & 0.6 \\
+0 (this turn only) & 1.5 & 11.3 & 7 \\
+4 & 2.0 & 16.8 & 26 \\
+8 & 4.2 & 22.0 & 42 \\
+16 & 12.2 & 33.8 & 62 \\
+32 & 23.3 & 42.8 & 92 \\
+$\infty$ (perfect memory) & 25.3 & 43.6 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{The sixteen conditions (harnesses), grouped by how the past reaches the decision (small capitals: one-word names; the others are written out); two extra oracle variants (the oracle in the history's log format, and the oracle cut down to the numbers in hand) are only in \texttt{results/tables/exam\_scores.csv}. All of them also show the rules, the table and the current turn.}
+\label{tab:harness}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.30\cw}>{\raggedright\arraybackslash}p{0.65\cw}}
+\toprule
+Condition & What the agent sees of the past \\
+\midrule
+\cond{none} & nothing \\
+\addlinespace[2pt]
+\multicolumn{2}{l}{\textbf{The full log} (failures possible: use, updating)}\\
+\cond{history} & every public event, one line per turn \\
+\cond{scratch} & the same; the agent first writes down every known card still in play \\
+\addlinespace[2pt]
+\multicolumn{2}{l}{\textbf{A consolidated state} (storage, use)}\\
+\cond{notes} & no log; a notepad the agent rewrites each turn \\
+\cond{ledger} & no log; a JSON ledger the agent rewrites each turn \\
+\cond{mem0} & memories extracted by Mem0, retrieved for the numbers in hand \\
+\addlinespace[2pt]
+\multicolumn{2}{l}{\textbf{Perfect memory} (use)}\\
+\cond{oracle} & no log; the exact current state of every known card \\
+\cond{oracle-num} & the same, listed by number \\
+\cond{oracle+prob} & the oracle plus, for the ten best reveals, the probability of a trio this turn, sampled from the tracker's state \\
+\addlinespace[2pt]
+\multicolumn{2}{l}{\textbf{A selected part of the past} (retrieval, use)}\\
+last 8 turns & the log's last eight turns only \\
+hand key & 8 reveals in total, the most recent of any number in its hand, no other events (a short retrieved text, as in practice) \\
+hand key, uncapped & all reveals of the numbers in its hand \\
+opportunity key & all reveals of the numbers whose three copies have been seen (an exam control: there it always retrieves the needed facts) \\
+opportunity + hand & both keys together \\
+retrieval tools & recent events; older ones through search tools \\
+lookup tool & recent events; the exact state of any number, on request \\
+\bottomrule
+\end{tabular}\vspace{-6pt}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\cw]{models.pdf}
+\caption{Share of guaranteed trios completed in the exam, by model and condition (95\% intervals; 100 items, $\dagger$: 48; no marker: not run; Claude 5.5: Claude Code runs, API runs in Table~\ref{tab:high}). Rows: the sixteen models, with Qwen3-Next's two releases apart, sorted by their score with the history; the dashed line marks 90\%, the threshold for strong agents. An answer still invalid after a retry is replaced by a random legal card; counted as a failure, it would lower Qwen3-Next Thinking from 46\% to 21\% with the history and from 40\% to 15\% with the oracle, and no other point by more than one.}
+\label{fig:models}
+\end{figure}
+
+\begin{table}[H]
+\caption{The agent's own written state against the tracker (exam, first run): the five weaker agents (of ten) run with a written state, with Gemini 3.8 Flash as a strong control. \emph{Complete}: the state lists every remembered card of some guaranteed trio. Last two columns: failure rate when the state is complete (95\% interval), and how many of all failures had a complete state. Of the 210 failures of the weaker agents with an incomplete state, 84 answers were logged without their beginning.}
+\label{tab:written}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llrrr}
+\toprule
+Model & state & complete & failure if & failures with \\
+ & & states & complete (\%) & complete state \\
+\midrule
+3.8 Flash & scratch & 99\% & 0 (0--4) & 0 of 0 \\
+3.8 Flash & notes & 93\% & 2 (1--8) & 2 of 2 \\
+Sonnet 4.6$^{a}$ & scratch & 71\% & 12 (5--27) & 4 of 17 \\
+3.1 Flash-Lite & scratch & 69\% & 29 (20--41) & 20 of 44 \\
+3.1 Flash-Lite & notes & 58\% & 22 (14--35) & 13 of 40 \\
+3.1 Flash-Lite & ledger & 72\% & 42 (31--53) & 30 of 51 \\
+Qwen3-Next$^{a}$ & scratch & 46\% & 64 (43--80) & 14 of 37 \\
+Haiku 4.5 & scratch & 44\% & 75 (61--85) & 33 of 79 \\
+2.5 Flash-Lite & scratch & 39\% & 92 (80--97) & 36 of 92 \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize $^{a}$ 48 items; Qwen3-Next: the Instruct release.}
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Reasoning effort can help weaker agents (significant after Holm only for Gemini 3.1 Flash-Lite): the five weaker models run at both efforts, with Gemini 3.8 Flash as a strong control (exam, \% of guaranteed trios, 95\% interval). (48): the 48-item subset; markers in the notes below; values can differ from the first-run, 100-item values of Figs.~\ref{fig:models} and~\ref{fig:harness}; tests use first runs. Qwen3-Next's rows compare two releases, which the paper counts as separate agents, not two efforts. An answer still invalid after a retry is replaced by a random legal card; the last column counts it as a failure, where this changes the high-effort score. *: high versus low effort significant after Holm (tested: the 3.1 Flash-Lite history and oracle rows and the Gemini 2.5 Flash oracle row; other rows were not tested).}
+\label{tab:effort}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lccc}
+\toprule
+ & & & high, invalid \\
+Model, condition & low effort & high effort & as failures \\
+\midrule
+3.8 Flash, history & 100 (96--100) & 98 (93--99) & 96 \\
+3.1 Flash-Lite, history$^{p}$ & 44 (37--51) & 90* (83--94) & \\
+3.1 Flash-Lite, oracle$^{p}$ & 36 (30--43) & 97* (92--99) & \\
+2.5 Flash-Lite, history$^{p}$ & 1.5 (1--4) & 18 (12--27) & \\
+2.5 Flash-Lite, oracle & 10 (6--17) & 36 (27--46) & \\
+2.5 Flash, history & 58 (48--67) & 52 (42--62) & 51 \\
+2.5 Flash, oracle & 58 (48--67) & 71$^\circ$ (61--79) & \\
+Haiku 4.5, history (48) & 19 (10--32) & 44 (31--58) & 42 \\
+Haiku 4.5, oracle (48) & 31 (20--45) & 60 (46--73) & \\
+gpt-oss-120b, history$^{q}$ & 44 (35--54) & 54 (42--66) & 30 \\
+gpt-oss-120b, oracle (48) & -- & 96 (86--99) & 94 \\
+Qwen3-Next, history (48) & 4 (1--14) & 46 (33--60) & 21 \\
+Qwen3-Next, oracle (48) & 21 (12--34) & 40 (27--54) & 15 \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize $^{p}$ low effort: two runs pooled (interval ignores item dependence).}\\
+\multicolumn{4}{l}{\footnotesize $^{q}$ 99 items (low), 61 (high).}\\
+\multicolumn{4}{l}{\footnotesize Qwen3-Next: Instruct (left), Thinking (right). --: not run.}
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Success with the history (\%) by the number of remembered facts a guaranteed trio needs (one or two: a number in hand; three: not in hand). Each item is classed by its easiest guaranteed trio, the one needing the fewest remembered facts. Weaker agents: the history cells of all ten pooled, first runs, 48-item cells included (invalid answers replaced by random legal cards, as in Table~\ref{tab:effort}); item counts refer to the 100-item exam.}
+\label{tab:facts}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+facts needed (items) & 1 (23) & 2 (54) & 3 (23) \\
+\midrule
+weaker agents (pooled) & 31\% & 32\% & 19\% \\
+scripted, $W{=}8$ & 76\% & 36\% & 23\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\cw]{strong.pdf}
+\caption{The main result. The seven strong agents keep their history score when shown the whole state (the oracle), but lose trios with a hand key, and most (four significantly) with their own lookups, mostly on items where they never ask about the number that matters (exam, first runs; Grok 4.6 on 48 items; the same cells as in Fig.~\ref{fig:harness}).}
+\label{fig:strong}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\cw]{harness.pdf}
+\caption{Read each column down from the agent's history score (first row): share of guaranteed trios completed in the exam (\%), by condition (rows, grouped as in Table~\ref{tab:harness}) and agent (columns). Shading: points lost relative to that history score (darker: larger loss); columns ordered by history score within each group; *: loss significant after Holm; $^\circ$: tested, not significant; unmarked: not tested; empty grey: not run; compare within a column. First runs on 100 items; $\dagger$: 48 items; $\ddagger$: Gemini 3.1 Flash-Lite at high effort, a weaker agent at low effort, on its 48-item subset.}
+\label{fig:harness}
+\end{figure}
+
+\begin{table}[H]
+\caption{Where selection loses (Gemini 3.8 Flash, \% of guaranteed trios; whole-exam scores in Fig.~\ref{fig:harness}). Exam: the 75 items whose needed fact is at least four turns old, split by whether any guaranteed number is in the agent's hand (53 items) or not (22). Long games: the 60-item long-game exam. Scripted: a perfect memory that looks up three random numbers of its hand and also sees the numbers revealed since its last turn, mean of five runs.}
+\label{tab:selection}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{3}{c}{exam, old facts} & long \\
+Condition & all 75 & in hand & not in hand & exam \\
+\midrule
+history & 100 & 100 & 100 & 99 \\
+lookup tool & 63 & 72 & 41 & 80 \\
+retrieval tools & 59 & 64 & 45 & 35 \\
+hand key & 61 & 79 & 18 & 30 \\
+hand key, uncapped & 73 & 98 & 14 & 75 \\
+opportunity key & 100 & 100 & 100 & 100 \\
+\addlinespace[2pt]
+scripted, 3 lookups & 91 & 96 & 80 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{What the agents ask for with the lookup tool (upper: six strong agents and 3.1 Flash-Lite at high effort; lower: variants of Gemini 3.8 Flash), on the old-fact items only (needed fact at least four turns old; upper block's whole-exam scores in Fig.~\ref{fig:harness}). \emph{Lookups per item}: numbers looked up over all decisions of the turn, repeats included (the six-call limit applies per decision). \emph{\% on hand}: share of lookups about a number in the agent's hand. \emph{\% items asking}: items with a lookup of a guaranteed number. Success when it does, when it does not, and overall. $^a$: the 36 old-fact items of the 48-item subset. Lower block: 75 old-fact items, one change each, the sweep also doubling the budget; whole-exam scores in \texttt{results/tables/lookup\_variants.csv}.}
+\label{tab:policy}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.1pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\cw}@{\hspace{5pt}}r@{\hspace{3pt}}r@{\hspace{3pt}}r@{\hspace{3pt}}r@{\hspace{3pt}}r@{\hspace{3pt}}r@{}}
+\toprule
+ & lookups & \% on & \% items & \multicolumn{3}{c}{\quad success (\%)} \\ \cmidrule(l{6pt}r){5-7}
+Agent / variant & per item & hand & asking & if asks & if not & all \\
+\midrule
+Grok 4.6$^a$ & 5.5 & 65 & 94 & 100 & 100 & 100 \\
+3.1 Pro & 3.1 & 71 & 75 & 100 & 47 & 87 \\
+3.5 Flash & 4.3 & 77 & 72 & 98 & 19 & 76 \\
+Gemma 4 31B & 3.6 & 75 & 69 & 100 & 17 & 75 \\
+Opus 5.5 & 2.5 & 79 & 61 & 100 & 24 & 71 \\
+3.1 FL (high)$^a$ & 3.8 & 71 & 47 & 100 & 21 & 58 \\
+Sonnet 5.5 & 0.8 & 60 & 25 & 89 & 7 & 28 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Gemini 3.8 Flash: reference, then one change each}}\\
+3.8 Flash & 3.1 & 69 & 60 & 93 & 17 & 63 \\
+\ \ hand last & 3.0 & 68 & 65 & 96 & 19 & 69 \\
+\ \ numbers first & 3.3 & 69 & 72 & 87 & 33 & 72 \\
+\ \ ``look up hand'' & 4.7 & 92 & 68 & 94 & 17 & 69 \\
+\ \ no instant win & 2.6 & 80 & 63 & 98 & 18 & 68 \\
+\ \ memory index & 3.0 & 72 & 64 & 90 & 11 & 61 \\
+\ \ function calling & 6.0 & 66 & 84 & 94 & 8 & 80 \\
+\ \ batch & 7.2 & 64 & 93 & 93 & 0 & 87 \\
+\ \ sweep (12 calls) & 11.9 & 39 & 95 & 96 & 25 & 92 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{The selection losses persist across settings (\% of guaranteed trios on the same items). \emph{Parentheses}: low-effort score on the same items and route (so the Claude values differ from the 100-item Claude Code ones of Fig.~\ref{fig:harness}). \emph{Route}: API, except the Claude 5.5 high-effort lookup tool (Claude Code). \emph{*}: significant after Holm (tested: the eight-player Gemini 3.8 Flash row; the 3.1 Flash-Lite high-effort hand key repeats Fig.~\ref{fig:harness}). $^b$: mean of two runs (67\% and 79\%). $^c$: through the API; 96 through Claude Code, the route of the lookup tool in this row, which therefore loses 29 points.}
+\label{tab:high}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrccc}
+\toprule
+Setting and agent & items & history & hand key & lookup tool \\
+\midrule
+\multicolumn{5}{l}{\emph{Through the provider API instead of Claude Code}}\\
+Claude Opus 5.5 & 100 & 98 & 72 & 77 \\
+Claude Sonnet 5.5 & 100 & 88 & 58 & 46 \\
+\multicolumn{5}{l}{\emph{Eight players, 24 numbers}}\\
+Gemini 3.8 Flash & 80 & 96 & 64* & 70* \\
+Gemma 4 31B & 40 & 100 & 63 & 85 \\
+\multicolumn{5}{l}{\emph{High reasoning effort}}\\
+Gemini 3.8 Flash & 100 & 98 & 68 (69) & 67 (72) \\
+Gemini 3.5 Flash & 100 & 100 & 69 (61) & 89 (82) \\
+Gemini 3.1 Pro & 100 & 100 & 73 (72) & 96 (90) \\
+Claude Opus 5.5 & 48 & 100 & 69 (71) & 85 (77) \\
+Claude Sonnet 5.5 & 48 & 98$^c$ & 65 (56) & 67 (44) \\
+3.1 Flash-Lite & 48 & 88 & 58* & 73$^b$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Complete games, Gemini 3.8 Flash. Trios per turn (\%) and $\Delta$, the paired difference from the history on the row's own $n$ deals (95\% interval); compare rows by $\Delta$, since they use different deal subsets. MG: guaranteed trios missed (\%). KM: known mismatches, reveals of a card known to differ from the target (\%).}
+\label{tab:games}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrccrr}
+\toprule
+Condition & $n$ & trios/turn & $\Delta$ vs history & MG & KM \\
+\midrule
+history & 92 & 35.0 & -- & 0 & 0.7 \\
+notes & 90 & 33.6 & $-1.0$ [$-6.7$, $+4.8$] & 2 & 0.7 \\
+ledger & 30 & 32.7 & $+0.3$ [$-7.4$, $+7.8$] & 4 & 1.5 \\
+oracle & 92 & 37.4 & $+2.4$ [$-3.0$, $+7.7$] & 0 & 0.3 \\
+\ \ + probabilities & 30 & 41.6 & $+9.1$ [$-1.0$, $+18.3$] & 0 & 0.5 \\
+\addlinespace[2pt]
+lookup tool & 90 & 25.2 & $-9.4$ [$-15.1$, $-3.8$] & 22 & 5.8 \\
+retrieval tools & 30 & 20.2 & $-12.3$ [$-20.0$, $-4.3$] & 8 & 3.7 \\
+hand key & 90 & 20.5 & $-14.2$ [$-19.0$, $-9.5$] & 24 & 20.8 \\
+hand key, uncapped & 30 & 25.2 & $-7.2$ [$-14.5$, $+0.5$] & 6 & 19.7 \\
+opportunity key & 30 & 22.3 & $-10.1$ [$-18.2$, $-1.7$] & 10 & 23.3 \\
+opportunity + hand key & 60 & 26.7 & $-6.9$ [$-13.1$, $-0.5$] & 3 & 17.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Complete games in four more models: trios per turn (\%) with the history, and paired difference with notes and with the lookup tool (95\% interval); $n$: deals; --: not run.}
+\label{tab:games2}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrcc}
+\toprule
+Model & $n$ & history & notes & lookup tool \\
+\midrule
+3.5 Flash & 60 & 28.5 & $-0.1$ [$-7.3$, $+7.0$] & $-7.1$ [$-12.8$, $-1.3$] \\
+Gemma 4 31B & 20 & 34.7 & -- & $-15.3$ [$-28.8$, $-1.3$] \\
+Opus 5.5 & 20 & 37.2 & $-6.0$ [$-16.9$, $+4.9$] & $-8.6$ [$-19.5$, $+3.1$] \\
+Sonnet 5.5 & 30 & 23.6 & $+1.2$ [$-6.3$, $+8.1$] & $-2.0$ [$-13.7$, $+9.7$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Findings at a glance: each claim, where its evidence is, and how many agents were run in the row's main condition.}
+\label{tab:claims}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}}
+\toprule
+Finding & Evidence & Agents \\
+\midrule
+At low effort a perfect memory lifts no weaker agent to 90\% & oracle vs history, descriptive (Fig.~\ref{fig:models}; none for gpt-oss-120b); written states add storage failures (upper bound, Table~\ref{tab:written}) & 9 weaker \\ \addlinespace[1.5pt]
+Weaker agents hold facts they do not use & they miss trios whose cards they wrote down (Table~\ref{tab:written}) & 5 \\ \addlinespace[1.5pt]
+Inference and reasoning improve use & oracle with probabilities (2 agents, Holm); high effort (Holm in 1, tested n.s.\ in 1, descriptive in 2; unclear for gpt-oss-120b, whose score depends on how invalid answers count; Table~\ref{tab:effort}) & 6 \\ \addlinespace[1.5pt]
+Selecting the past loses trios & hand key on all seven, lookup tool on four, retrieval tools and last 8 turns on 3.8 Flash (Holm; Fig.~\ref{fig:harness}) & 7 \\ \addlinespace[1.5pt]
+The loss comes from what the agent asks for & lookup tool as costly as retrieval tools (Fig.~\ref{fig:harness}); lookups mostly on the hand (Table~\ref{tab:policy}) & retrieval tools 3, hand share 7 \\ \addlinespace[1.5pt]
+Wider queries recover the loss & batch lookups and a sweep (Holm on 3.8 Flash, descriptive elsewhere; Table~\ref{tab:policy}) & 5 \\ \addlinespace[1.5pt]
+The losses survive API and larger games; the hand key's also high effort & Table~\ref{tab:high} (* rows Holm, the rest descriptive; lookup loss narrows at high effort) & API 2, 8 players 2, high effort 5 + 1 \\ \addlinespace[1.5pt]
+A consolidated state shows no detectable loss, in the exam and in play & notes and ledger (Fig.~\ref{fig:harness}, Tables~\ref{tab:games}--\ref{tab:games2}; descriptive) & exam 2, games 4 \\ \addlinespace[1.5pt]
+Forcing a singleton swap wins more games & 2 Gemini models (Table~\ref{tab:teams}; uncorrected, one marginal) & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Team variant: team A against a perfect-memory scripted team (95\% interval). Singleton: give a number held once; w.p.: with probability; broke pair: \% of swaps that broke one of the giver's pairs.}
+\label{tab:teams}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrr}
+\toprule
+Team A, swap by & deals & win (\%) & broke pair (\%) \\
+\midrule
+scripted, singleton & 1000 & 52 (48--55) & 1 \\
+scripted, random card & 1000 & 42 (38--45) & 41 \\
+scripted, break pair w.p.\ .4 & 1000 & 45 (42--48) & 35 \\
+\addlinespace[2pt]
+3.8 Flash, own choice & 502 & 44 (40--49) & 41 \\
+3.8 Flash, singleton forced & 502 & 50 (45--54) & 1 \\
+3.5 Flash, own choice & 300 & 28 (23--33) & 33 \\
+3.5 Flash, singleton forced & 300 & 43 (38--49) & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

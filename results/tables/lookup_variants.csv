@@ -1,0 +1,29 @@
+agent,condition,items,completed,lookup tool,difference,p,history,p against history,runs,"runs, lookup tool","difference, mean of runs",key
+Gemini 3.8 Flash,"lookup tool, hand shown last",100,77.0,72.0,5.0,0.332305908203125,100.0,2.384185791015625e-07,2,3,-0.3333333333333286,toolstate_handlast
+Gemini 3.8 Flash,"lookup tool, list of numbers first",100,79.0,72.0,7.0,0.1670684814453125,100.0,9.5367431640625e-07,2,3,3.1666666666666714,toolstate_nums12
+Gemini 3.8 Flash,"lookup tool, several numbers per call",100,90.0,72.0,18.0,0.0009122341871261597,100.0,0.001953125,2,3,13.666666666666671,toolstate_batch
+Gemini 3.8 Flash,"lookup tool, twelve calls",100,76.0,72.0,4.0,0.5034446716308594,100.0,1.1920928955078125e-07,1,3,1.6666666666666714,toolstate_12
+Gemini 3.8 Flash,"lookup tool, told to ask for all twelve",100,94.0,72.0,22.0,5.9476122260093696e-05,100.0,0.03125,2,3,18.16666666666667,toolstate_all
+Gemini 3.8 Flash,"lookup tool, told to look up the hand",100,76.0,72.0,4.0,0.557197093963623,100.0,1.1920928955078125e-07,1,3,1.6666666666666714,toolstate_hand
+Gemini 3.8 Flash,"lookup tool, with an index of known numbers",100,71.0,72.0,-1.0,1.0,100.0,3.725290298461914e-09,2,3,-2.8333333333333286,toolstate_index
+Gemini 3.8 Flash,"lookup tool, no instant win in the rules",100,76.0,72.0,4.0,0.480682373046875,100.0,1.1920928955078125e-07,1,3,1.6666666666666714,toolstate_no7
+Gemini 3.8 Flash,"lookup tool, native function calling",100,83.0,72.0,11.0,0.03468966484069824,100.0,1.52587890625e-05,2,3,8.666666666666671,toolstate_fc
+Gemini 3.1 Pro,"lookup tool, hand shown last",100,87.0,90.0,-3.0,0.453125,100.0,0.000244140625,2,3,0.3888888888888715,toolstate_handlast
+Gemini 3.1 Pro,"lookup tool, list of numbers first",100,89.0,90.0,-1.0,1.0,100.0,0.0009765625,2,3,2.3888888888888715,toolstate_nums12
+Gemini 3.1 Pro,"lookup tool, told to ask for all twelve",48,100.0,87.5,12.5,0.03125,100.0,1.0,1,3,13.888888888888872,toolstate_all
+Gemini 3.1 Pro,"lookup tool, no instant win in the rules",48,89.58333333333334,87.5,2.083333333333343,1.0,100.0,0.0625,1,3,3.4722222222222143,toolstate_no7
+Gemini 3.1 Pro,"lookup tool, native function calling",48,93.75,87.5,6.25,0.453125,100.0,0.25,1,3,7.6388888888888715,toolstate_fc
+Gemma 4 31B,"lookup tool, several numbers per call",59,93.22033898305084,84.7457627118644,8.474576271186436,0.2265625,98.30508474576271,0.375,1,2,10.012005649717509,toolstate_batch
+Gemma 4 31B,"lookup tool, twelve calls",100,84.0,81.0,3.0,0.5810546875,99.0,0.000274658203125,1,2,0.7916666666666714,toolstate_12
+Gemma 4 31B,"lookup tool, told to ask for all twelve",48,97.91666666666666,81.25,16.666666666666657,0.0078125,97.91666666666666,1.0,1,2,14.708333333333329,toolstate_all
+Gemma 4 31B,"lookup tool, no instant win in the rules",48,85.41666666666666,81.25,4.166666666666657,0.6875,97.91666666666666,0.0703125,1,2,2.2083333333333286,toolstate_no7
+Claude Opus 5.5,"lookup tool, several numbers per call",48,83.33333333333334,77.08333333333334,6.25,0.5078125,97.91666666666666,0.0390625,1,2,5.791666666666671,toolstate_batch
+Claude Opus 5.5,"lookup tool, told to ask for all twelve",47,97.87234042553192,76.59574468085107,21.276595744680847,0.001953125,97.87234042553192,1.0,1,2,20.330673758865245,toolstate_all
+Claude Opus 5.5 (API),"lookup tool, hand shown last",100,77.0,77.0,0.0,1.0,98.0,1.9431114196777344e-05,1,1,0.0,toolstate_handlast
+Claude Opus 5.5 (API),"lookup tool, list of numbers first",100,77.0,77.0,0.0,1.0,98.0,5.7220458984375e-06,1,1,0.0,toolstate_nums12
+Claude Opus 5.5 (API),"lookup tool, twelve calls",100,79.0,77.0,2.0,0.7265625,98.0,6.604194641113281e-05,1,1,2.0,toolstate_12
+Gemini 3.5 Flash,"lookup tool, twelve calls",100,83.0,82.0,1.0,1.0,95.0,0.01181793212890625,1,2,3.0,toolstate_12
+Gemini 3.5 Flash,"lookup tool, told to ask for all twelve",48,95.83333333333334,77.08333333333334,18.75,0.01171875,93.75,1.0,1,2,15.833333333333343,toolstate_all
+Gemini 3.5 Flash,"lookup tool, native function calling",48,87.5,77.08333333333334,10.416666666666657,0.125,93.75,0.453125,1,2,7.5,toolstate_fc
+Claude Sonnet 5.5 (API),"lookup tool, twelve calls",100,56.00000000000001,46.0,10.000000000000007,0.0308837890625,88.0,9.430375484953402e-07,1,1,10.000000000000007,toolstate_12
+Gemini 3.1 Flash-Lite (high),"lookup tool, no instant win in the rules",48,83.33333333333334,66.66666666666666,16.666666666666686,0.057373046875,87.5,0.75390625,1,2,10.416666666666686,toolstate_no7

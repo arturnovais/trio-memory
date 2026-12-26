@@ -1,250 +1,206 @@
-"""Estado de conhecimento de um jogador: o que uma memória perfeita conteria.
+"""The memory ground truth: what a player who forgets nothing knows after every public event."""
 
-O jogo é um sistema fechado, então "o que deveria estar na memória" é
-computável exatamente: valores já vistos em cada posição do centro, pontas já
-reveladas de cada mão (prefixo/sufixo ordenado), trios já retirados e a própria
-mão. Esta classe consome o log público de eventos e mantém esse estado,
-incluindo invalidações (cartas que saem do jogo mudam as pontas das mãos).
-
-`view(window=W)` simula uma memória limitada: só fatos vistos nas últimas W
-revelações (fatos do turno corrente estão abertos na mesa e são sempre visíveis).
-"""
 from __future__ import annotations
 
 import random
 from collections import Counter
 from dataclasses import dataclass
-from typing import Optional
 
-from .engine import Action, Config
+from .engine import Action, Config, TrioGame, TurnProgress
 
 
 @dataclass
 class View:
-    me: Optional[int]
+    """The facts a player remembers at one moment. An unknown card is None."""
+    me: int
     n_values: int
     copies: int
-    sizes: list[int]
     center_present: list[bool]
-    center_known: dict[int, int]              # pos -> valor (só posições presentes)
-    hand_arr: list[list[Optional[int]]]        # por jogador, valores conhecidos por índice ordenado
-    claimed: dict[int, int]                    # valor -> jogador que fez o trio
-    my_hand: list[int]
+    center_known: dict[int, int]            # position -> number, only for cards still on the table
+    hands: list[list[int | None]]           # sorted, one list per player
+    claimed: set[int]                       # numbers whose trio was taken
 
     def in_play(self) -> list[int]:
-        return [v for v in range(1, self.n_values + 1) if v not in self.claimed]
+        return [value for value in range(1, self.n_values + 1) if value not in self.claimed]
 
 
-class Knowledge:
-    def __init__(self, cfg: Config, me: Optional[int], my_hand: list[int], sizes: list[int], center_size: int):
-        self.cfg = cfg
-        self.me = me
-        self.my_hand = sorted(my_hand) if me is not None else []
-        self.sizes = list(sizes)
-        self.center_present = [True] * center_size
-        self.center_val: list[Optional[int]] = [None] * center_size
-        self.center_ts: list[int] = [-1] * center_size
-        P = cfg.n_players
-        self.prefix: list[list[list[int]]] = [[] for _ in range(P)]   # [valor, ts]
-        self.suffix: list[list[list[int]]] = [[] for _ in range(P)]
-        self.claimed: dict[int, int] = {}
-        self.n_reveals = 0           # contador global de revelações (relógio da memória)
-        self.turn_start_reveal = 0   # revelação em que o turno corrente começou
-        self._turn_low = [0] * P
-        self._turn_high = [0] * P
-        self._turn_center: list[int] = []
+class KnowledgeTracker:
+    """Follows the public log for one player and drops the facts that stop being true.
 
-    # ------------------------------------------------------------------ atualização
-    def observe(self, ev: dict):
-        if ev['type'] == 'swap':
-            # mãos que trocaram cartas: o que se sabia das pontas deixa de ser certo
-            for j in ev['players']:
-                if j == self.me:
-                    gave = ev['give'][j]
-                    got = ev['give'][[q for q in ev['players'] if q != j][0]]
-                    h = list(self.my_hand)
-                    h.remove(gave)
-                    self.my_hand = sorted(h + [got])
-                else:
-                    self.prefix[j] = []
-                    self.suffix[j] = []
-            return
-        if ev['type'] == 'reveal':
-            ts = self.n_reveals
-            self.n_reveals += 1
-            v = ev['value']
-            if ev['kind'] == 'C':
-                self.center_val[ev['pos']] = v
-                self.center_ts[ev['pos']] = ts
-                self._turn_center.append(ev['pos'])
-            else:
-                j, d = ev['player'], ev['depth']
-                lst = self.prefix[j] if ev['end'] == 'low' else self.suffix[j]
-                if d < len(lst):
-                    lst[d] = [v, ts]
-                else:
-                    assert d == len(lst), (ev, lst)
-                    lst.append([v, ts])
-                if ev['end'] == 'low':
-                    self._turn_low[j] += 1
-                else:
-                    self._turn_high[j] += 1
-        elif ev['type'] == 'end':
-            if ev['result'] == 'trio':
-                v = ev['value']
-                self.claimed[v] = ev['p']
-                for i in self._turn_center:
-                    self.center_present[i] = False
-                    self.center_val[i] = None
-                for j in range(self.cfg.n_players):
-                    lo, hi = self._turn_low[j], self._turn_high[j]
-                    if not (lo or hi):
-                        continue
-                    new_size = self.sizes[j] - lo - hi
-                    self.prefix[j] = self.prefix[j][lo:][:new_size]
-                    self.suffix[j] = self.suffix[j][hi:][:new_size]
-                    self.sizes[j] = new_size
-                    if j == self.me:
-                        h = self.my_hand
-                        self.my_hand = h[lo:len(h) - hi]
-            P = self.cfg.n_players
-            self._turn_low = [0] * P
-            self._turn_high = [0] * P
-            self._turn_center = []
-            self.turn_start_reveal = self.n_reveals
-
-    # ------------------------------------------------------------------ consulta
-    def view(self, window: Optional[int] = None) -> View:
-        """Fatos lembrados. window=None: memória perfeita; window=0: só o turno corrente."""
-        def remembered(ts: int) -> bool:
-            if window is None or ts >= self.turn_start_reveal:
-                return True
-            return self.n_reveals - ts <= window
-
-        center_known = {i: v for i, v in enumerate(self.center_val)
-                        if v is not None and self.center_present[i] and remembered(self.center_ts[i])}
-        arrs = []
-        for j in range(self.cfg.n_players):
-            size = self.sizes[j]
-            if j == self.me:
-                arrs.append(list(self.my_hand))
-                continue
-            arr: list[Optional[int]] = [None] * size
-            for d, (v, ts) in enumerate(self.prefix[j]):
-                if not remembered(ts):
-                    break
-                if d < size:
-                    arr[d] = v
-            for e, (v, ts) in enumerate(self.suffix[j]):
-                if not remembered(ts):
-                    break
-                if size - 1 - e >= 0:
-                    arr[size - 1 - e] = v
-            arrs.append(arr)
-        return View(me=self.me, n_values=self.cfg.n_values, copies=self.cfg.copies,
-                    sizes=list(self.sizes), center_present=list(self.center_present),
-                    center_known=center_known, hand_arr=arrs, claimed=dict(self.claimed),
-                    my_hand=list(self.my_hand))
-
-
-# ---------------------------------------------------------------------- funções sobre View
-def hand_index(view: View, a: Action, low_taken: list[int], high_taken: list[int]) -> int:
-    size = view.sizes[a.player]
-    return low_taken[a.player] if a.end == 'low' else size - 1 - high_taken[a.player]
-
-
-def known_value(view: View, a: Action, low_taken: list[int], high_taken: list[int]) -> Optional[int]:
-    """Valor que a ação certamente revelará, se for dedutível pela View; senão None."""
-    if a.kind == 'C':
-        return view.center_known.get(a.pos)
-    arr = view.hand_arr[a.player]
-    idx = hand_index(view, a, low_taken, high_taken)
-    if 0 <= idx < len(arr):
-        return arr[idx]
-    return None
-
-
-def certain_count(view: View, v: int, low_taken: list[int], high_taken: list[int],
-                  center_up: set[int]) -> int:
-    """Quantas cartas v podem ser reveladas com certeza a partir do estado do turno."""
-    n = sum(1 for i, x in view.center_known.items() if x == v and i not in center_up)
-    for j, arr in enumerate(view.hand_arr):
-        lo, hi = low_taken[j], len(arr) - 1 - high_taken[j]
-        a = lo
-        while a <= hi and arr[a] == v:
-            a += 1
-        n += a - lo
-        b = hi
-        while b >= a and arr[b] == v:
-            b -= 1
-        n += hi - b
-    return n
-
-
-def unknown_pool(view: View) -> Counter:
-    known = Counter()
-    for v in view.center_known.values():
-        known[v] += 1
-    for arr in view.hand_arr:
-        for v in arr:
-            if v is not None:
-                known[v] += 1
-    pool = Counter()
-    for v in view.in_play():
-        k = view.copies - known[v]
-        if k > 0:
-            pool[v] = k
-    return pool
-
-
-def sample_world(view: View, rng: random.Random, tries: int = 50):
-    """Amostra uma configuração oculta consistente com a View.
-
-    Retorna (hands, center) completos ou None. Aproximação: preenche as mãos em
-    ordem aleatória escolhendo cartas uniformemente entre as compatíveis com as
-    pontas conhecidas; o resto vai para as posições desconhecidas do centro.
+    For each opponent, `low_end` and `high_end` hold the known cards from the lowest up and from the highest down.
+    Every fact carries the number of the reveal in which it was last seen.
     """
-    base_pool = unknown_pool(view)
-    unk_center = [i for i, present in enumerate(view.center_present)
-                  if present and i not in view.center_known]
-    slots = []
-    for j, arr in enumerate(view.hand_arr):
-        idx = [k for k, x in enumerate(arr) if x is None]
-        if not idx:
-            continue
-        lo = max([x for x in arr[:idx[0]] if x is not None], default=1)
-        hi = min([x for x in arr[idx[-1] + 1:] if x is not None], default=view.n_values)
-        slots.append((j, idx, lo, hi))
+
+    def __init__(self, game: TrioGame, me: int):
+        self.cfg: Config = game.cfg
+        self.me = me
+        self.my_hand = list(game.hands[me])
+        self.sizes = game.hand_sizes()
+        self.center_present = [True] * len(game.center)
+        self.center_known: dict[int, tuple[int, int]] = {}
+        self.low_end: list[list[tuple[int, int]]] = [[] for _ in game.hands]
+        self.high_end: list[list[tuple[int, int]]] = [[] for _ in game.hands]
+        self.claimed: set[int] = set()
+        self.n_reveals = 0
+        self._start_turn()
+
+    def _start_turn(self) -> None:
+        self.first_reveal_of_turn = self.n_reveals
+        self.progress = TurnProgress.start(self.cfg.n_players)
+
+    def observe(self, event: dict) -> None:
+        if event['type'] == 'swap':
+            self._observe_swap(event)
+        elif event['type'] == 'reveal':
+            self._observe_reveal(event)
+        else:
+            if event['result'] == 'trio':
+                self._remove_trio(event['value'])
+            self._start_turn()
+
+    def _observe_swap(self, event: dict) -> None:
+        a, b = event['players']
+        for player, partner in ((a, b), (b, a)):
+            if player == self.me:
+                self.my_hand.remove(event['give'][player])
+                self.my_hand = sorted(self.my_hand + [event['give'][partner]])
+            else:
+                self.low_end[player] = []
+                self.high_end[player] = []
+
+    def _observe_reveal(self, event: dict) -> None:
+        fact = (event['value'], self.n_reveals)
+        self.n_reveals += 1
+        if event['kind'] == 'C':
+            self.center_known[event['pos']] = fact
+            self.progress.center.add(event['pos'])
+            return
+        player = event['player']
+        end, taken = ((self.low_end, self.progress.low) if event['end'] == 'low'
+                      else (self.high_end, self.progress.high))
+        end[player][event['depth']:event['depth'] + 1] = [fact]
+        taken[player] += 1
+
+    def _remove_trio(self, value: int) -> None:
+        self.claimed.add(value)
+        for pos in self.progress.center:
+            self.center_present[pos] = False
+            del self.center_known[pos]
+        for player in range(self.cfg.n_players):
+            low, high = self.progress.low[player], self.progress.high[player]
+            self.sizes[player] -= low + high
+            self.low_end[player] = self.low_end[player][low:][:self.sizes[player]]
+            self.high_end[player] = self.high_end[player][high:][:self.sizes[player]]
+            if player == self.me:
+                self.my_hand = self.my_hand[low:len(self.my_hand) - high]
+
+    def view(self, window: int | None = None) -> View:
+        """What the player remembers: everything, or only the last `window` reveals and the current turn."""
+
+        def remembered(seen_at: int) -> bool:
+            return window is None or seen_at >= self.first_reveal_of_turn or self.n_reveals - seen_at <= window
+
+        center = {pos: value for pos, (value, seen_at) in sorted(self.center_known.items()) if remembered(seen_at)}
+        hands = []
+        for player, size in enumerate(self.sizes):
+            if player == self.me:
+                hands.append(list(self.my_hand))
+                continue
+            hand: list[int | None] = [None] * size
+            for end, positions in ((self.low_end[player], range(size)),
+                                   (self.high_end[player], reversed(range(size)))):
+                for position, (value, seen_at) in zip(positions, end):
+                    if not remembered(seen_at):
+                        break
+                    hand[position] = value
+            hands.append(hand)
+        return View(self.me, self.cfg.n_values, self.cfg.copies, list(self.center_present), center, hands,
+                    set(self.claimed))
+
+
+def known_value(view: View, action: Action, progress: TurnProgress) -> int | None:
+    """The number that the action will certainly reveal, or None if the view does not tell."""
+    if action.kind == 'C':
+        return view.center_known.get(action.pos)
+    hand = view.hands[action.player]
+    index = progress.index(action, len(hand))
+    return hand[index] if 0 <= index < len(hand) else None
+
+
+def certain_count(view: View, value: int, progress: TurnProgress) -> int:
+    """How many cards of a number can still be revealed for certain in the current turn."""
+    count = sum(1 for pos, known in view.center_known.items() if known == value and pos not in progress.center)
+    for player, hand in enumerate(view.hands):
+        first, last = progress.low[player], len(hand) - 1 - progress.high[player]
+        low = first
+        while low <= last and hand[low] == value:
+            low += 1
+        high = last
+        while high >= low and hand[high] == value:
+            high -= 1
+        count += (low - first) + (last - high)
+    return count
+
+
+def guaranteed_numbers(view: View, progress: TurnProgress) -> list[int]:
+    """Numbers whose trio the player can complete from memory alone."""
+    return [value for value in view.in_play() if certain_count(view, value, progress) >= view.copies]
+
+
+def unseen_cards(view: View) -> Counter:
+    known = Counter(view.center_known.values())
+    for hand in view.hands:
+        known.update(value for value in hand if value is not None)
+    return Counter({value: view.copies - known[value] for value in view.in_play() if known[value] < view.copies})
+
+
+def sample_world(view: View, rng: random.Random, tries: int = 50) -> tuple[list, list] | None:
+    """Draw hands and center consistent with the view, or None if no draw succeeds.
+
+    The hands are filled in random order, each with cards that fit between its known ends, and the remaining cards go
+    to the center. This is close to the exact distribution, but not equal to it.
+    """
+    unseen = unseen_cards(view)
+    hidden_center = [pos for pos, present in enumerate(view.center_present)
+                     if present and pos not in view.center_known]
+    gaps = []
+    for player, hand in enumerate(view.hands):
+        hidden = [index for index, value in enumerate(hand) if value is None]
+        if hidden:
+            smallest = max((value for value in hand[:hidden[0]] if value is not None), default=1)
+            largest = min((value for value in hand[hidden[-1] + 1:] if value is not None), default=view.n_values)
+            gaps.append((player, hidden, smallest, largest))
     for _ in range(tries):
-        pool = list(base_pool.elements())
-        rng.shuffle(slots)
-        hands = [list(arr) for arr in view.hand_arr]
-        ok = True
-        for j, idx, lo, hi in slots:
-            cand = [k for k, v in enumerate(pool) if lo <= v <= hi]
-            if len(cand) < len(idx):
-                ok = False
-                break
-            pick = set(rng.sample(cand, len(idx)))
-            chosen = sorted(pool[k] for k in pick)
-            pool = [v for k, v in enumerate(pool) if k not in pick]
-            for k, v in zip(idx, chosen):
-                hands[j][k] = v
-        if not ok or len(pool) != len(unk_center):
-            continue
-        rng.shuffle(pool)
-        center = [None] * len(view.center_present)
-        for i, v in view.center_known.items():
-            center[i] = v
-        for i, v in zip(unk_center, pool):
-            center[i] = v
-        return hands, center
+        world = _fill_gaps(view, list(unseen.elements()), gaps, hidden_center, rng)
+        if world is not None:
+            return world
     return None
 
 
-def world_value(world, a: Action, low_taken: list[int], high_taken: list[int]) -> int:
+def _fill_gaps(view: View, cards: list[int], gaps: list[tuple], hidden_center: list[int],
+               rng: random.Random) -> tuple[list, list] | None:
+    rng.shuffle(gaps)
+    hands = [list(hand) for hand in view.hands]
+    for player, hidden, smallest, largest in gaps:
+        fitting = [index for index, value in enumerate(cards) if smallest <= value <= largest]
+        if len(fitting) < len(hidden):
+            return None
+        drawn = set(rng.sample(fitting, len(hidden)))
+        for index, value in zip(hidden, sorted(cards[k] for k in drawn)):
+            hands[player][index] = value
+        cards = [value for k, value in enumerate(cards) if k not in drawn]
+    if len(cards) != len(hidden_center):
+        return None
+    rng.shuffle(cards)
+    center = [view.center_known.get(pos) for pos in range(len(view.center_present))]
+    for pos, value in zip(hidden_center, cards):
+        center[pos] = value
+    return hands, center
+
+
+def world_value(world: tuple[list, list], action: Action, progress: TurnProgress) -> int:
     hands, center = world
-    if a.kind == 'C':
-        return center[a.pos]
-    h = hands[a.player]
-    return h[low_taken[a.player]] if a.end == 'low' else h[len(h) - 1 - high_taken[a.player]]
+    if action.kind == 'C':
+        return center[action.pos]
+    hand = hands[action.player]
+    return hand[progress.index(action, len(hand))]

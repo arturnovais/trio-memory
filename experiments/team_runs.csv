@@ -1,0 +1,10 @@
+group,model,mode,deals
+main,gemini:gemini-3.8-flash:low,llm2,0-501
+main,gemini:gemini-3.8-flash:low,llm2_heur,0-501
+main,gemini:gemini-3.5-flash:low,llm2,0-299
+main,gemini:gemini-3.5-flash:low,llm2_heur,0-299
+other,gemini:gemini-3.8-flash:low,llm2_rand,0-125
+other,gemini:gemini-3.8-flash:low,llm_bot,0-39
+other,gemini:gemini-3.1-flash-lite:low,llm2,0-39
+other,gemini:gemini-3.1-flash-lite:low,llm2_rand,0-39
+other,gemini:gemini-3.1-flash-lite:low,llm_bot,0-39

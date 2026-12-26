@@ -2,7 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 .env
+.pytest_cache/
+.ruff_cache/
 .DS_Store
-resultados/ledger.json
-resultados/ledger.json.lock
-resultados/logs/

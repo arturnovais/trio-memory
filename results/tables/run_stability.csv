@@ -1,0 +1,47 @@
+agent,condition,items,first run,repetition,items that changed,change
+Claude Opus 5.5,history,48,97.91666666666666,95.83333333333334,2.083333333333333,-2.0833333333333144
+Claude Opus 5.5,lookup tool,48,77.08333333333334,77.08333333333334,16.666666666666664,0.0
+Claude Opus 5.5 (API),history,100,98.0,99.0,1.0,1.0
+Claude Sonnet 5.5,history,48,95.83333333333334,93.75,6.25,-2.083333333333343
+Claude Sonnet 5.5,hand key,48,68.75,60.416666666666664,12.5,-8.333333333333336
+Claude Sonnet 5.5,lookup tool,48,43.75,41.66666666666667,14.583333333333334,-2.0833333333333286
+Claude Sonnet 5.5 (API),history,100,88.0,93.0,13.0,5.0
+Gemini 2.5 Flash-Lite,history,100,1.0,2.0,3.0,1.0
+Gemini 3.1 Flash-Lite,history,100,48.0,40.0,36.0,-8.0
+Gemini 3.1 Flash-Lite,notes,100,60.0,53.0,33.0,-7.0
+Gemini 3.1 Flash-Lite,oracle,100,36.0,36.0,24.0,0.0
+Gemini 3.1 Flash-Lite,"oracle, by number",100,46.0,48.0,22.0,2.0
+Gemini 3.1 Flash-Lite,scratch,100,56.00000000000001,62.0,38.0,5.999999999999993
+Gemini 3.1 Flash-Lite,retrieval tools,100,19.0,14.000000000000002,15.0,-4.999999999999998
+Gemini 3.1 Flash-Lite (high),history,100,90.0,97.0,11.0,7.0
+Gemini 3.1 Flash-Lite (high),hand key,48,58.333333333333336,60.416666666666664,14.583333333333334,2.0833333333333286
+Gemini 3.1 Flash-Lite (high),lookup tool,48,66.66666666666666,79.16666666666666,16.666666666666664,12.5
+Gemini 3.1 Pro,history,48,100.0,100.0,0.0,0.0
+Gemini 3.1 Pro,history,48,100.0,100.0,0.0,0.0
+Gemini 3.1 Pro,hand key,100,72.0,72.0,10.0,0.0
+Gemini 3.1 Pro,hand key,48,72.91666666666666,75.0,10.416666666666668,2.083333333333343
+Gemini 3.1 Pro,lookup tool,100,90.0,85.0,9.0,-5.0
+Gemini 3.1 Pro,lookup tool,48,87.5,83.33333333333334,8.333333333333332,-4.166666666666657
+Gemini 3.1 Pro,"lookup tool, hand shown last",100,87.0,86.0,5.0,-1.0
+Gemini 3.1 Pro,"lookup tool, list of numbers first",100,89.0,88.0,9.0,-1.0
+Gemini 3.5 Flash,history,100,95.0,95.0,6.0,0.0
+Gemini 3.5 Flash,hand key,100,61.0,65.0,8.0,4.0
+Gemini 3.5 Flash,lookup tool,100,82.0,78.0,14.000000000000002,-4.0
+Gemini 3.8 Flash,history,100,100.0,100.0,0.0,0.0
+Gemini 3.8 Flash,history,100,100.0,100.0,0.0,0.0
+Gemini 3.8 Flash,hand key,100,69.0,68.0,11.0,-1.0
+Gemini 3.8 Flash,hand key,100,69.0,72.0,9.0,3.0
+Gemini 3.8 Flash,opportunity key,100,100.0,100.0,0.0,0.0
+Gemini 3.8 Flash,opportunity key,100,100.0,99.0,1.0,-1.0
+Gemini 3.8 Flash,lookup tool,100,72.0,76.0,18.0,4.0
+Gemini 3.8 Flash,lookup tool,100,72.0,75.0,25.0,3.0
+Gemini 3.8 Flash,"lookup tool, told to ask for all twelve",100,94.0,91.0,11.0,-3.0
+Gemini 3.8 Flash,"lookup tool, several numbers per call",100,90.0,86.0,16.0,-4.0
+Gemini 3.8 Flash,"lookup tool, native function calling",100,83.0,83.0,6.0,0.0
+Gemini 3.8 Flash,"lookup tool, hand shown last",100,77.0,71.0,24.0,-6.0
+Gemini 3.8 Flash,"lookup tool, with an index of known numbers",100,71.0,72.0,15.0,1.0
+Gemini 3.8 Flash,"lookup tool, list of numbers first",100,79.0,76.0,17.0,-3.0
+Gemma 4 31B,history,100,99.0,98.0,3.0,-1.0
+Gemma 4 31B,hand key,48,68.75,68.75,16.666666666666664,0.0
+Gemma 4 31B,lookup tool,48,81.25,85.41666666666666,8.333333333333332,4.166666666666657
+Grok 4.6,history,48,100.0,97.91666666666666,2.083333333333333,-2.083333333333343
